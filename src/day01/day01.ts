@@ -32,6 +32,14 @@ public getMostFrequent<T>(arr: T[]): T | undefined {
   return mostFrequent;
 }
 
+
+public getLeastFrequent<T>(arr: T[]): T | undefined {
+  return [...arr.reduce((r, n) => // create a map of occurrences
+    r.set(n, (r.get(n) || 0) + 1), new Map()
+  )]
+  .reduce((r, v) => v[1] < r[1] ? v : r)[0]; // get the the item that appear less times
+}
+
   async challenge1(): Promise<string> {
     let input = this.formatInput((await this.loadInput()))   
     const top3: number[] = []
@@ -45,6 +53,15 @@ public getMostFrequent<T>(arr: T[]): T | undefined {
   } 
 
   async challenge2(): Promise<string> {
-    throw new Error("not implemented");
+
+    let input = this.formatInput((await this.loadInput()))
+    const bottom3: number[] = []
+
+    while(bottom3.length < 3){
+      bottom3.push(this.getLeastFrequent(input)!)
+      input = input.filter(x => x != this.getLeastFrequent(input))
+    }
+    
+    return (bottom3[0]! * bottom3[1]! * bottom3[2]!).toString();
   }
 }
