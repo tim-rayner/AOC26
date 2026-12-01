@@ -28,6 +28,14 @@ export abstract class Day {
     }
   }
 
+  protected formatInput(raw: string): number[]{
+    return raw
+    .split(/\r?\n/)
+    .map(line => line.trim()) 
+    .filter(Boolean)          
+    .map(Number);   
+  }
+
   abstract challenge1(): string | Promise<string>;
   abstract challenge2(): string | Promise<string>;
 }
