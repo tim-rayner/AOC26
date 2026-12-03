@@ -16,4 +16,16 @@ describe("Day 02", () => {
     expect(day.stepsToNext("r", "r")).toEqual(day.waypoints.size)
  })
 
+
+ it("C2 sorts by waypoint desc", () => {
+   expect(day.sortWaypoints(["v", "r", "v", "b", "v", "g"])).toEqual([
+     "r",
+     "v",
+     "v",
+     "v",
+     "b",
+     "g",
+   ]);
+ });
+
 });
