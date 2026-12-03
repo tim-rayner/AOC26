@@ -8,13 +8,12 @@ describe("Day 02", () => {
     expect(day).toBeInstanceOf(Day02);
   });
 
-  it("challenge1 exists and is not implemented", () => {
-    expect(typeof day.challenge1).toBe("function");
-    expect(() => day.challenge1()).toThrowError(/^not implemented$/);
-  });
+ it("stepsToNext calculates steps between 2 different waypoints", () => {
+    expect(day.stepsToNext("r", "v")).toEqual(5)
+ })
 
-  it("challenge2 exists and is not implemented", () => {
-    expect(typeof day.challenge2).toBe("function");
-    expect(() => day.challenge2()).toThrowError(/^not implemented$/);
-  });
+ it("stepsToNext calculates steps through 1 entire waypoint cycle", () => {
+    expect(day.stepsToNext("r", "r")).toEqual(day.waypoints.size)
+ })
+
 });
