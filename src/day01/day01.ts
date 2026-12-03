@@ -33,12 +33,12 @@ public getMostFrequent<T>(arr: T[]): T | undefined {
 }
 
 
-public getLeastFrequent<T>(arr: T[]): T | undefined {
+  public getLeastFrequent<T>(arr: T[]): T | undefined {
   return [...arr.reduce((r, n) => // create a map of occurrences
     r.set(n, (r.get(n) || 0) + 1), new Map()
   )]
   .reduce((r, v) => v[1] < r[1] ? v : r)[0]; // get the the item that appear less times
-}
+  }
 
   async challenge1(): Promise<string> {
     let input = this.formatInput((await this.loadInput()))   
